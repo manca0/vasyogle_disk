@@ -72,9 +72,8 @@ cmake --build build -j
 ```
 help    
 ls    
-put ./report.txt    
-put "./My file.txt" "remote file.txt"    
-get "remote file.txt" ./downloaded.txt    
+put путь до файла       
+get название файла    
 rm "remote file.txt"    
 ping    
 exit
