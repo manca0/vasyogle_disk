@@ -52,18 +52,45 @@ if(BUILD_TESTING AND VASYOOGLE_BUILD_TESTS)
         FetchContent_MakeAvailable(Catch2)
     endif()
 
-    add_executable(vasyoogle-tests
-        src/protocol_test.cpp
-        src/file_storage_test.cpp
-    )
-    target_include_directories(vasyoogle-tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
-    target_link_libraries(vasyoogle-tests
-        PRIVATE vasyoogle_common vasyoogle_storage Catch2::Catch2WithMain
-    )
+    function(add_vasyoogle_module_test target source)
+        add_executable(${target} ${source})
+        target_include_directories(${target} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+        target_link_libraries(${target} PRIVATE Catch2::Catch2WithMain)
+        if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+            target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
+        endif()
+        include(Catch)
+        catch_discover_tests(${target})
+    endfunction()
+
+    add_executable(vasyoogle-protocol-tests src/protocol_test.cpp)
+    target_include_directories(vasyoogle-protocol-tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_link_libraries(vasyoogle-protocol-tests PRIVATE vasyoogle_common Catch2::Catch2WithMain)
+    add_executable(vasyoogle-storage-tests src/file_storage_test.cpp)
+    target_include_directories(vasyoogle-storage-tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_link_libraries(vasyoogle-storage-tests PRIVATE vasyoogle_storage Catch2::Catch2WithMain)
+    add_executable(vasyoogle-logging-tests src/logger_test.cpp)
+    target_include_directories(vasyoogle-logging-tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_link_libraries(vasyoogle-logging-tests PRIVATE vasyoogle_logging Catch2::Catch2WithMain)
+    add_executable(vasyoogle-client-tests src/client_smoke_test.cpp)
+    add_executable(vasyoogle-server-tests src/server_smoke_test.cpp)
+    target_link_libraries(vasyoogle-client-tests PRIVATE Catch2::Catch2WithMain)
+    target_link_libraries(vasyoogle-server-tests PRIVATE Catch2::Catch2WithMain)
+    add_dependencies(vasyoogle-client-tests vasyoogle-cli)
+    add_dependencies(vasyoogle-server-tests vasyoogle-server)
+
     if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
-        target_compile_options(vasyoogle-tests PRIVATE -Wall -Wextra -Wpedantic)
+        foreach(target vasyoogle-protocol-tests vasyoogle-storage-tests
+                       vasyoogle-logging-tests vasyoogle-client-tests vasyoogle-server-tests)
+            target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
+        endforeach()
     endif()
 
     include(Catch)
-    catch_discover_tests(vasyoogle-tests)
+    catch_discover_tests(vasyoogle-protocol-tests TEST_PREFIX "protocol:")
+    catch_discover_tests(vasyoogle-storage-tests TEST_PREFIX "storage:")
+    catch_discover_tests(vasyoogle-logging-tests TEST_PREFIX "logging:")
+    catch_discover_tests(vasyoogle-client-tests TEST_PREFIX "client:")
+    catch_discover_tests(vasyoogle-server-tests TEST_PREFIX "server:")
+
 endif()
