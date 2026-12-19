@@ -2,16 +2,16 @@
 
 ## 1. Распределение по участникам
 
-Проект реализован с разделением ответственности между шестью участниками. Имена студентов в документации не фиксировались.
+Проект реализован с разделением ответственности между шестью участниками.
 
 | Участник | Ветка | Область ответственности | Основные файлы |
 |---|---|---|---|
-| Студент 1 | `feature/protocol` | Формат сетевого кадра, отправка/приём, endian. | `src/protocol.h`, `src/protocol.cpp`, `src/protocol_test.cpp` |
-| Студент 2 | `feature/storage` | Файловое хранилище, CRUD и проверка имён. | `src/file_storage.h`, `src/file_storage.cpp`, `src/file_storage_test.cpp` |
-| Студент 3 | `feature/server` | TCP-сервер, клиентские сессии, диспетчеризация команд. | `src/tcp_server.h`, `src/tcp_server.cpp`, `src/server_main.cpp` |
-| Студент 4 | `feature/client` | Консольный клиент, парсер команд и локальные файлы. | `src/cli_client.cpp`, `src/client_main.cpp` |
-| Студент 5 | `feature/logging` | syslog-обёртка и сообщения событий. | `src/logger.h`, `src/logger.cpp` |
-| Студент 6 | `feature/qa-docs` | CMake/CTest/Catch2, тест-план и документация. | `CMakeLists.txt`, `src/*_test.cpp`, `docs/` |
+| Артем | `feature/protocol` | Формат сетевого кадра, отправка/приём, endian. | `src/protocol.h`, `src/protocol.cpp`, `src/protocol_test.cpp` |
+| Василий | `feature/storage` | Файловое хранилище, CRUD и проверка имён. | `src/file_storage.h`, `src/file_storage.cpp`, `src/file_storage_test.cpp` |
+| Антон | `feature/server` | TCP-сервер, клиентские сессии, диспетчеризация команд. | `src/tcp_server.h`, `src/tcp_server.cpp`, `src/server_main.cpp` |
+| Анастасия | `feature/client` | Консольный клиент, парсер команд и локальные файлы. | `src/cli_client.cpp`, `src/client_main.cpp` |
+| Доминик | `feature/logging` | syslog-обёртка и сообщения событий. | `src/logger.h`, `src/logger.cpp` |
+| Самвел | `feature/qa-docs` | CMake/CTest/Catch2, тест-план и документация. | `CMakeLists.txt`, `src/*_test.cpp`, `docs/` |
 
 Все исходные файлы C++ и заголовки расположены непосредственно в `src/`.
 
