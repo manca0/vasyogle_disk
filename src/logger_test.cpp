@@ -10,7 +10,7 @@ TEST_CASE("Logger accepts informational, warning and error messages") {
 }
 
 TEST_CASE("Logger can be constructed and destroyed repeatedly") {
-    CHECK_NOTHROW({
+    CHECK_NOTHROW([]{
         vasyoogle::logging::Logger first;
         vasyoogle::logging::Logger second;
     });
